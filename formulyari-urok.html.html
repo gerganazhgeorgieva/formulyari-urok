@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дигитално съдържание и формуляри – ИТ, 10. клас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edeaf7;--card:#fff;--ink:#1e1b33;--mut:#5d5a74;--ac:#5b3fc4;--ac2:#d93a7b;--line:#d9d4ec;--soft:#f4f1fc;--ok:#1b8a5a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15131f;--card:#201d30;--ink:#ece9fa;--mut:#a9a5c4;--ac:#a58bff;--ac2:#ff7aa9;--line:#383350;--soft:#2a2640;--ok:#4fd49a;color-scheme:dark}}
+html{scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Onest,system-ui,"Segoe UI",Arial,sans-serif}
+h1,h2,h3{font-family:Unbounded,Onest,system-ui,sans-serif;line-height:1.2;margin:0}
+h2{font-size:clamp(1.3rem,3.4vw,1.8rem);margin-bottom:.4rem}
+h3{font-size:1.02rem;font-family:Onest,sans-serif;font-weight:700}
+a{color:var(--ac)}
+nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap}
+nav a{padding:6px 12px;border-radius:99px;text-decoration:none;color:var(--mut);font-size:.9rem;font-weight:500}
+nav a:hover{background:var(--soft);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:0 16px 60px}
+section{margin-top:44px}
+.lead{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:14px;border-left:6px solid var(--ac)}
+.hero{padding:44px 0 8px}
+.hero h1{font-size:clamp(1.8rem,6vw,3rem);max-width:15ch}
+.hero p{max-width:52ch;color:var(--mut)}
+.meta{display:inline-block;background:var(--ac);color:#fff;padding:3px 12px;border-radius:99px;font-size:.85rem;margin-bottom:14px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:9px 6px;font:inherit;color:inherit;cursor:pointer;border-radius:6px}
+.opt:hover{background:var(--soft)}
+.opt i{flex:none;width:20px;height:20px;border:2px solid var(--mut);border-radius:50%;display:grid;place-items:center}
+.opt[aria-checked=true] i{border-color:var(--ac)}
+.opt[aria-checked=true] i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.answer{margin-top:10px;padding:12px 14px;background:var(--soft);border-radius:8px;min-height:3.2em}
+.q{font-weight:700;margin:0 0 6px}.req{color:var(--ac2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.grid .card{margin:0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}tr:last-child td{border-bottom:0}
+ol.steps{padding-left:1.2em}ol.steps li{margin:.4em 0}
+code,.url{background:var(--soft);padding:2px 7px;border-radius:5px;font-size:.92em;word-break:break-all}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.mock{margin-top:12px;padding:14px;border:1px dashed var(--line);border-radius:8px;background:var(--soft)}
+.mock input[type=text],.mock textarea,.mock select{width:100%;font:inherit;padding:8px;border:0;border-bottom:2px solid var(--line);background:transparent;color:inherit}
+.mock label{display:block;padding:3px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:2px 18px}
+summary{cursor:pointer;font-weight:700;padding:12px 0}
+details .qq{padding:10px 0;border-top:1px solid var(--line)}
+.tag{font-size:.78rem;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--mut);margin-left:6px;white-space:nowrap}
+.qq ul{margin:.3em 0 0;padding-left:1.2em;color:var(--mut)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0}.chk input{margin-top:.45em;accent-color:var(--ac);width:18px;height:18px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 12px}.bar b{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.btn{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700;margin:4px 8px 4px 0}
+.btn.alt{background:var(--ac2)}
+.fb{margin-top:8px;font-weight:500}.good{color:var(--ok)}.bad{color:var(--ac2)}
+footer{text-align:center;color:var(--mut);font-size:.9rem;padding:20px 16px 40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Съдържание">
+<a href="#formati">Формати</a><a href="#kakvo">Формуляри</a><a href="#dostap">Достъп</a><a href="#tipove">Типове въпроси</a><a href="#nastroyki">Настройки</a><a href="#zadacha">Практическа задача</a><a href="#proverka">Проверка</a>
+</nav>
+<main>
+<header class="hero">
+<span class="meta">Информационни технологии · 10. клас</span>
+<h1>Създаване на дигитално съдържание</h1>
+<p>В различни формати и с множество технологични средства. Основен фокус на урока: онлайн формуляри и анкети в Google Формуляри и Microsoft Forms.</p>
+<div class="card" role="radiogroup" aria-labelledby="q-hero">
+<p class="q" id="q-hero">Кой формат на дигитално съдържание предпочитате? <span class="req">*</span></p>
+<div id="heroOpts"></div>
+<div class="answer" id="heroAns" aria-live="polite">Изберете формат и вижте с какви средства се създава.</div>
+</div>
+</header>
+
+<section id="formati">
+<h2>Цели на урока</h2>
+<p class="lead">След урока ще можете да:</p>
+<div class="grid">
+<div class="card"><h3>Разпознавате формати</h3>Текст, изображения, видео, аудио и интерактивно съдържание.</div>
+<div class="card"><h3>Избирате средства</h3>Подходящо приложение или платформа за всеки формат.</div>
+<div class="card"><h3>Създавате формуляр</h3>Анкета със секции, различни типове въпроси и настройки.</div>
+</div>
+<h2 style="margin-top:28px">Формати и средства</h2>
+<div class="tw"><table>
+<tr><th>Формат</th><th>Примерни средства</th></tr>
+<tr><td>Текст и документи</td><td>Google Документи</td></tr>
+<tr><td>Презентации</td><td>Microsoft PowerPoint, Canva</td></tr>
+<tr><td>Изображения и графичен дизайн</td><td>Canva, Adobe Photoshop</td></tr>
+<tr><td>Видеоклипове</td><td>CapCut</td></tr>
+<tr><td>Аудио и подкасти</td><td>Запис и монтаж на звук</td></tr>
+<tr><td>Интерактивно съдържание</td><td>Формуляри, анкети и тестове</td></tr>
+</table></div>
+</section>
+
+<section id="kakvo">
+<h2>Какво са онлайн формулярите?</h2>
+<p class="lead">Приложение за бързо създаване на проучвания, тестове и анкети.</p>
+<div class="grid">
+<div class="card"><h3>Отговори в реално време</h3>Виждате ги веднага, щом бъдат получени.</div>
+<div class="card"><h3>Диаграми и статистики</h3>Вградени са, затова анализът е лесен.</div>
+<div class="card"><h3>Автоматична таблица</h3>Отговорите се запазват в електронна таблица, която може да се изтегли.</div>
+<div class="card"><h3>Компютър и телефон</h3>Анкетите се попълват от всяко устройство.</div>
+</div>
+</section>
+
+<section id="dostap">
+<h2>Достъп и създаване</h2>
+<p class="lead">Нужен е профил в Google (същият като в Gmail).</p>
+<div class="card">
+<h3>Google Формуляри</h3>
+<ol class="steps">
+<li>Влезте в профила си в Google.</li>
+<li>Отворете Google Диск: <a href="https://www.google.com/drive/" target="_blank" rel="noopener">google.com/drive</a>, или директно <a href="https://docs.google.com/forms/" target="_blank" rel="noopener">docs.google.com/forms</a>.</li>
+<li>В Диск изберете <b>Създаване</b> › <b>Още</b> › <b>Google Формуляри</b>.</li>
+<li>Въведете заглавие и описание, после добавяйте въпроси с бутона <b>+</b>.</li>
+</ol>
+</div>
+<div class="card" style="border-left-color:var(--ac2)">
+<h3>Microsoft Forms</h3>
+Работи на същия принцип. Адрес: <a href="https://forms.cloud.microsoft/" target="_blank" rel="noopener">forms.cloud.microsoft</a>. Падащото меню там се нарича <i>Drop-down</i>.
+</div>
+<h3>Страничната лента на формуляра</h3>
+<div class="tw"><table>
+<tr><td>Добавяне на въпрос</td><td>Импортиране на въпроси от други формуляри</td></tr>
+<tr><td>Заглавие и описание</td><td>Изображение (от компютър, URL или Диск)</td></tr>
+<tr><td>Видеоклип от YouTube</td><td>Нова секция, когато темите са няколко</td></tr>
+</table></div>
+<p>Всяка секция има собствено заглавие и описание. Тя може да се <b>дублира, премества, изтрива</b> или <b>обединява с предходната</b>. След секцията се избира къде да продължи участникът: към следващата, към конкретна секция или към изпращане.</p>
+</section>
+
+<section id="tipove">
+<h2>Типове въпроси</h2>
+<p class="lead">Изберете тип и пробвайте как изглежда за участника.</p>
+<div class="card">
+<div class="tabs" id="tabs" role="group" aria-label="Тип въпрос"></div>
+<h3 id="tName"></h3>
+<p id="tDesc" style="margin:.3em 0"></p>
+<div class="mock" id="tMock"></div>
+</div>
+</section>
+
+<section id="nastroyki">
+<h2>Настройки на формуляра</h2>
+<div class="grid">
+<div class="card"><h3>Тема</h3>Цветове, фон, шрифт и изображение в горната част.</div>
+<div class="card"><h3>Визуализация</h3>Предварителен изглед – попълнете формуляра сами, преди да го изпратите.</div>
+<div class="card"><h3>Изпращане</h3>По имейл, чрез връзка, вграждане в сайт с код или във Facebook. Сътрудници се добавят с имейл.</div>
+</div>
+<h3 style="margin-top:20px">Три раздела в „Настройки“</h3>
+<div class="tw"><table>
+<tr><th>Раздел</th><th>Какво позволява</th></tr>
+<tr><td>Общи</td><td>Събиране на имейл адреси (така анкетата не е анонимна), ограничаване до организация, един отговор на човек, редактиране след изпращане, преглед на обобщените диаграми.</td></tr>
+<tr><td>Презентация</td><td>Лента за напредък при няколко секции, разбъркване на въпросите, връзка за повторен отговор, собствено съобщение за потвърждение.</td></tr>
+<tr><td>Тестове</td><td>„Нека това бъде тест“: точки, ключ с отговори и автоматично оценяване. Оценката се съобщава веднага или след ръчна проверка.</td></tr>
+</table></div>
+<h3 style="margin-top:20px">Още от менюто с три точки</h3>
+<p>Отмяна, създаване на копие, преместване в кошчето (може да се възстанови), предварително попълнена връзка, печат, редактор на скриптове, добавки (например <i>Control Accepting Responses</i> за краен срок) и предпочитания за бъдещи формуляри.</p>
+</section>
+
+<section id="zadacha">
+<h2>Практическа задача</h2>
+<p class="lead">Създайте в Google Формуляри анкетата „Дигиталният свят и учениците“ по образеца: същото заглавие, описание, секции, въпроси, отговори и типове. Правописът и редът на отговорите трябва да съвпадат.</p>
+<a class="btn" href="https://docs.google.com/forms/" target="_blank" rel="noopener">Към Google Формуляри</a>
+<a class="btn alt" href="https://forms.gle/wyPBBsVRzZM3v9fW6" target="_blank" rel="noopener">Примерен формуляр (Google)</a>
+<a class="btn alt" href="https://forms.cloud.microsoft/e/Wj6PFHStZu" target="_blank" rel="noopener">Примерен формуляр (Microsoft)</a>
+
+<h3 style="margin-top:20px">Описание на формуляра</h3>
+<div class="card"><i>Здравейте! Целта на тази анкета е да проучи интересите, навиците и предпочитанията на учениците, свързани с използването на дигитални технологии, социални мрежи и дигитално съдържание. Анкетата е анонимна и резултатите ще бъдат използвани само с учебна цел.</i></div>
+
+<h3>Образец на анкетата</h3>
+<div id="survey"></div>
+
+<h3 style="margin-top:20px">Настройки за прилагане</h3>
+<div class="tw"><table>
+<tr><td>Заглавие и описание</td><td>Заглавие: „Дигиталният свят и учениците“. Описание: текстът по-горе.</td></tr>
+<tr><td>Секции</td><td>6 секции със заглавията от образеца, въпросите в същия ред.</td></tr>
+<tr><td>Задължителни</td><td>Въпроси 1, 2, 6 и 11.</td></tr>
+<tr><td>Падащо меню</td><td>Въпроси 1 и 9.</td></tr>
+<tr><td>Множествен избор</td><td>Въпроси 2, 5, 6, 10, 11, 13 и 15 (един отговор).</td></tr>
+<tr><td>Отметки</td><td>Въпроси 3, 4, 7, 8, 12 и 14 (няколко отговора).</td></tr>
+<tr><td>Кратък и дълъг отговор</td><td>Кратък – въпрос 16, дълъг – въпрос 17.</td></tr>
+<tr><td>Условно пренасочване</td><td>При въпрос 11 изберете „Отиди към раздел въз основа на отговора“: за „Не използвам“ – Секция 6, за останалите – Секция 5.</td></tr>
+<tr><td>Тема и изображение</td><td>Подходяща цветова тема и тематично изображение в заглавната част.</td></tr>
+</table></div>
+
+<h3 style="margin-top:20px">Контролен списък</h3>
+<div class="card">
+<div class="bar" aria-hidden="true"><b id="pb"></b></div>
+<div id="pt" style="font-size:.9rem;color:var(--mut)"></div>
+<div id="cl"></div>
+</div>
+</section>
+
+<section id="proverka">
+<h2>Бърза проверка</h2>
+<div id="quiz"></div>
+</section>
+</main>
+<footer>Урок по информационни технологии · 10. клас<br>Изготвен от Гергана Георгиева, учител по информатика и ИТ</footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+
+/* Hero */
+var fm=[["Текст","Документи и текстове: например Google Документи."],["Изображения","Графичен дизайн и изображения: Canva, Adobe Photoshop."],["Видео","Видеоклипове: например CapCut на смартфон или компютър."],["Аудио","Аудиозаписи и подкасти: запис и монтаж на звук."],["Интерактивно съдържание","Анкети, тестове и формуляри: Google Формуляри и Microsoft Forms."]];
+fm.forEach(function(f){var b=el("button","opt","<i></i><span>"+f[0]+"</span>");b.setAttribute("role","radio");b.setAttribute("aria-checked","false");
+b.onclick=function(){document.querySelectorAll("#heroOpts .opt").forEach(function(o){o.setAttribute("aria-checked","false")});b.setAttribute("aria-checked","true");$("heroAns").textContent=f[1]};
+$("heroOpts").appendChild(b)});
+
+/* Question types */
+var T=[
+["Кратък отговор","Свободен текст в един ред. Може да се добави проверка на отговора (число, текст, израз, дължина).","<input type=text placeholder='Вашият отговор' aria-label='Кратък отговор'>"],
+["Абзац","Свободен дълъг текст. При тест се проверява ръчно от учител.","<textarea rows=3 placeholder='Вашият отговор' aria-label='Абзац'></textarea>"],
+["Множествен избор","Избира се само един отговор. Може да се добави опция „Друго“.","<label><input type=radio name=m> Опция 1</label><label><input type=radio name=m> Опция 2</label><label><input type=radio name=m> Друго…</label>"],
+["Квадратчета за отметка","Могат да се изберат няколко отговора. В тест може да има повече от един верен.","<label><input type=checkbox> Опция 1</label><label><input type=checkbox> Опция 2</label><label><input type=checkbox> Опция 3</label>"],
+["Падащо меню","Отговорите се виждат като падащ списък, избира се един. Опция „Друго“ не може да се добави.","<select aria-label='Падащо меню'><option>Изберете</option><option>8. клас</option><option>9. клас</option><option>10. клас</option></select>"],
+["Качване на файл","Участникът качва файл, който отива в Google Диск на собственика. Изисква влизане в профил. Могат да се зададат типове файлове, брой и размер.","<input type=file disabled aria-label='Качване на файл'> <small>(само за демонстрация)</small>"],
+["Линейна скала","Оценка по скала от 0 или 1 до 10, с етикети за най-ниската и най-високата стойност.","<input type=range min=1 max=10 value=5 aria-label='Скала от 1 до 10' style='width:100%'>"],
+["Таблица за множествен избор","Редове и колони. За всеки ред се избира една колона.","<table><tr><td></td><td>Колона 1</td><td>Колона 2</td></tr><tr><td>Ред 1</td><td><input type=radio name=r1></td><td><input type=radio name=r1></td></tr><tr><td>Ред 2</td><td><input type=radio name=r2></td><td><input type=radio name=r2></td></tr></table>"],
+["Таблица на квадратчета","Редове и колони. За всеки ред може да се изберат няколко колони.","<table><tr><td></td><td>Колона 1</td><td>Колона 2</td></tr><tr><td>Ред 1</td><td><input type=checkbox></td><td><input type=checkbox></td></tr><tr><td>Ред 2</td><td><input type=checkbox></td><td><input type=checkbox></td></tr></table>"],
+["Дата","Отговорът е във формат на дата. Не може да се зададе верен отговор за автоматично оценяване.","<input type=date aria-label='Дата'>"],
+["Час","Отговорът е във формат на час.","<input type=time aria-label='Час'>"]];
+T.forEach(function(t,i){var b=el("button","",t[0]);b.setAttribute("aria-pressed",i==0);b.onclick=function(){show(i)};$("tabs").appendChild(b)});
+function show(i){document.querySelectorAll("#tabs button").forEach(function(b,j){b.setAttribute("aria-pressed",j==i)});$("tName").textContent=T[i][0];$("tDesc").textContent=T[i][1];$("tMock").innerHTML=T[i][2]}
+show(0);
+
+/* Survey */
+var S=[
+["Секция 1: Информация за участника",[
+["В кой клас учите?","Падащо меню",1,["8. клас","9. клас","10. клас","11. клас","12. клас"]],
+["Колко често използвате интернет?","Множествен избор",1,["Постоянно през деня","Няколко пъти дневно","Веднъж дневно","Няколко пъти седмично","Рядко"]]]],
+["Секция 2: Дигитални навици",[
+["За какво най-често използвате интернет?","Отметки",0,["Образование и учене","Социални мрежи","Гледане на видеоклипове","Игри и забавления","Търсене на информация","Комуникация с приятели"]],
+["Кои социални мрежи използвате най-често?","Отметки",0,["TikTok","Instagram","Facebook","YouTube","Snapchat","Друга"]],
+["Колко време средно отделяте дневно за използване на социални мрежи?","Множествен избор",0,["Под 1 час","Между 1 и 2 часа","Между 2 и 4 часа","Повече от 4 часа"]]]],
+["Секция 3: Създаване на дигитално съдържание",[
+["Създавали ли сте самостоятелно дигитално съдържание?","Множествен избор",1,["Да, често","Да, понякога","Само веднъж или два пъти","Не, никога"]],
+["Какви видове дигитално съдържание сте създавали?","Отметки",0,["Презентации","Изображения и графичен дизайн","Видеоклипове","Аудиозаписи или подкасти","Уебсайтове","Дигитални документи","Не съм създавал/а дигитално съдържание"]],
+["Кои приложения и платформи използвате за създаване на дигитално съдържание?","Отметки",0,["Canva","Microsoft PowerPoint","Adobe Photoshop","CapCut","Google Документи","Други"]],
+["Върху кое устройство най-често създавате дигитално съдържание?","Падащо меню",0,["Компютър","Лаптоп","Таблет","Смартфон","Друго устройство"]],
+["Кой формат на дигитално съдържание предпочитате?","Множествен избор",0,["Текст","Изображения","Видео","Аудио","Интерактивно съдържание"]]]],
+["Секция 4: Изкуствен интелект и технологии",[
+["Използвате ли инструменти с изкуствен интелект?","Множествен избор",1,["Да, ежедневно","Да, понякога","Рядко","Не използвам"],"Пренасочване: „Не използвам“ → Секция 6; останалите → Секция 5."]]],
+["Секция 5: Приложение на изкуствения интелект",[
+["За какво използвате изкуствен интелект?","Отметки",0,["Генериране на текст","Създаване на изображения","Превод и обобщаване на информация","Помощ при учене","Генериране на идеи"]]]],
+["Секция 6: Формуляри и лично мнение",[
+["Попълвали ли сте досега онлайн анкета или формуляр?","Множествен избор",0,["Да, много пъти","Да, няколко пъти","Само веднъж","Не, това е първият ми път"]],
+["Кои предимства на онлайн формулярите са най-важни според вас?","Отметки",0,["Бързо събиране на отговори","Автоматично обобщаване на резултатите в диаграми","Лесно споделяне чрез връзка","Достъп от всяко устройство","Спестяване на хартия","Друго"]],
+["Смятате ли, че умението за създаване на дигитално съдържание е важно за бъдещата ви професионална реализация?","Множествен избор",0,["Да","По-скоро да","По-скоро не","Не мога да преценя"]],
+["Какъв вид дигитално съдържание бихте искали да се научите да създавате?","Кратък отговор",0,[]],
+["Споделете идея за дигитален проект, който бихте искали да реализирате.","Дълъг отговор",0,[]]]]];
+var n=0,sv=$("survey");
+S.forEach(function(s,k){var d=el("details");if(k==0)d.open=true;d.appendChild(el("summary","",s[0]));
+s[1].forEach(function(q){n++;var h="<b>Въпрос "+n+".</b> "+q[0]+(q[2]?" <span class=req>*</span>":"")+"<span class=tag>"+q[1]+"</span>";
+if(q[3].length)h+="<ul>"+q[3].map(function(o){return "<li>"+o+"</li>"}).join("")+"</ul>";
+if(q[4])h+="<p style='margin:.5em 0 0'><b>"+q[4]+"</b></p>";
+d.appendChild(el("div","qq",h))});sv.appendChild(d)});
+
+/* Checklist */
+var C=["Заглавието и описанието са точно като в образеца.","Има всичките 17 въпроса – с еднакви текстове и отговори, в същия ред.","За всеки въпрос е избран указаният тип.","Има 6 секции със заглавията от образеца.","Настроено е условно пренасочване при въпрос 11.","Въпроси 1, 2, 6 и 11 са задължителни.","Има тематично изображение и цветова тема по избор.","Формулярът е тестван чрез попълване, а диаграмите с отговори са прегледани."];
+var st=[];try{st=JSON.parse(localStorage.getItem("frm-cl")||"[]")}catch(e){}
+function upd(){var c=document.querySelectorAll("#cl input:checked").length;$("pb").style.width=(c/C.length*100)+"%";$("pt").textContent="Изпълнени: "+c+" от "+C.length;
+try{localStorage.setItem("frm-cl",JSON.stringify(Array.prototype.map.call(document.querySelectorAll("#cl input"),function(i){return i.checked})))}catch(e){}}
+C.forEach(function(t,i){var l=el("label","chk");var c=el("input");c.type="checkbox";c.checked=!!st[i];c.onchange=upd;l.appendChild(c);l.appendChild(el("span","",t));$("cl").appendChild(l)});upd();
+
+/* Quiz */
+var Q=[["Кой тип въпрос използвате, когато участникът може да избере няколко отговора?",["Множествен избор","Квадратчета за отметка","Падащо меню"],1,"Квадратчетата за отметка позволяват повече от един отговор."],
+["Какво става, когато включите събиране на имейл адреси?",["Анкетата остава анонимна","Анкетата не е анонимна","Формулярът се изтрива"],1,"Имейл адресите се записват, затова анкетата не е анонимна."],
+["Къде се запазват отговорите от формуляра?",["В автоматично генерирана електронна таблица","Само на хартия","В профила на участника"],0,"Отговорите се събират в автоматично създадена таблица, която може да се изтегли."],
+["Как се казва падащото меню в Microsoft Forms?",["Drop-down","Dashboard","Download"],0,"Drop-down е падащото меню."]];
+Q.forEach(function(q,i){var c=el("div","card");c.appendChild(el("p","q",(i+1)+". "+q[0]));var fb=el("div","fb");
+q[1].forEach(function(o,j){var b=el("button","opt","<i></i><span>"+o+"</span>");b.onclick=function(){var ok=j==q[2];fb.className="fb "+(ok?"good":"bad");fb.textContent=(ok?"Вярно. ":"Не съвсем. ")+q[3]};c.appendChild(b)});c.appendChild(fb);$("quiz").appendChild(c)});
+})();
+</script>
+</body>
+</html>
